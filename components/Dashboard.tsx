@@ -1,5 +1,6 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import {
   Box,
   Flex,
@@ -29,7 +30,76 @@ import CustomInput from "./CustomInput";
 import CustomTable from "./CustomTable";
 import CustomButton from "./CustomButton";
 
+import { TodoStatus, Todo } from "@/types";
+
 const Dashboard = () => {
+  const [open, setOpen] = useState(false);
+  const [selectedTab, setSelectedTab] = useState<TodoStatus>("todo");
+  const [todos, setTodos] = useState<Todo[]>([]);
+
+  useEffect(() => {
+    const persistedTodos = localStorage.getItem("todos");
+    if (persistedTodos) {
+      let parsedTodos: Todo[] = JSON.parse(persistedTodos);
+      parsedTodos = parsedTodos.map((todo) => ({
+        ...todo,
+        date: new Date(todo.date),
+      }));
+      setTodos(parsedTodos);
+    } else {
+      setTodos([
+        {
+          id: 1,
+          name: "First Todo",
+          date: new Date(),
+          priority: "low",
+          status: "todo",
+        },
+        {
+          id: 2,
+          name: "Another Todo",
+          date: new Date(),
+          priority: "urgent",
+          status: "todo",
+        },
+        {
+          id: 3,
+          name: "More Todos",
+          date: new Date(),
+          priority: "normal",
+          status: "progress",
+        },
+        {
+          id: 4,
+          name: "Another Todo",
+          date: new Date(),
+          priority: "important",
+          status: "progress",
+        },
+        {
+          id: 5,
+          name: "Completed Todo",
+          date: new Date(),
+          priority: "urgent",
+          status: "complete",
+        },
+        {
+          id: 6,
+          name: "Done Todo",
+          date: new Date(),
+          priority: "important",
+          status: "complete",
+        },
+      ]);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (todos.length > 0) {
+      localStorage.setItem("todos", JSON.stringify(todos));
+    }
+  }, [todos]);
+
   return (
     <Box
       backgroundColor="#F7F7F7"
@@ -102,6 +172,7 @@ const Dashboard = () => {
               text="Add Task"
               icon={<AddCircle size="24" color="white" />}
               backgroundColor="#75C5C1"
+              onClick={() => setOpen(true)}
             />
           </Stack>
         </Flex>
@@ -168,31 +239,60 @@ const Dashboard = () => {
             gap="2.5"
           >
             <Tab
-              icon={<TaskSquare size="24" color="#CFB7E8" variant="Bold" />}
+              icon={
+                <TaskSquare
+                  size="24"
+                  color={selectedTab === "todo" ? "white" : "#CFB7E8"}
+                  variant="Bold"
+                />
+              }
               text="To Do"
               countColor="#F9F3FF"
-              count={20}
+              count={todos.filter((t) => t.status === "todo").length}
               backgroundColor="#CFB7E8"
+              selected={selectedTab === "todo"}
+              onClick={() => setSelectedTab("todo")}
             />
             <Tab
-              icon={<Status size="24" color="#F6BE38" variant="Bold" />}
+              icon={
+                <Status
+                  size="24"
+                  color={selectedTab === "progress" ? "white" : "#F6BE38"}
+                  variant="Bold"
+                />
+              }
               text="In Progress"
               countColor="#FBF4E4"
-              count={20}
+              count={todos.filter((t) => t.status === "progress").length}
               backgroundColor="#F6BE38"
+              selected={selectedTab === "progress"}
+              onClick={() => setSelectedTab("progress")}
             />
             <Tab
-              icon={<TickCircle size="24" color="#75C5C1" variant="Bold" />}
+              icon={
+                <TickCircle
+                  size="24"
+                  color={selectedTab === "complete" ? "white" : "#75C5C1"}
+                  variant="Bold"
+                />
+              }
               text="Completed"
               countColor="#E9F5F7"
-              count={20}
+              count={todos.filter((t) => t.status === "complete").length}
               backgroundColor="#75C5C1"
+              selected={selectedTab === "complete"}
+              onClick={() => setSelectedTab("complete")}
             />
           </Flex>
-          <CustomTable />
+          <CustomTable todos={todos} tab={selectedTab} />
         </Stack>
       </Box>
-      <TaskModal open={true} />
+      <TaskModal
+        open={open}
+        setOpen={setOpen}
+        todos={todos}
+        setTodos={setTodos}
+      />
     </Box>
   );
 };

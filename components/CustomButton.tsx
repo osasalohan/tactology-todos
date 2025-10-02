@@ -7,10 +7,12 @@ const CustomButton = ({
   icon,
   text,
   backgroundColor,
+  onClick,
 }: {
   icon: ReactElement;
   text: string;
   backgroundColor: string;
+  onClick?: () => void;
 }) => {
   return (
     <Button
@@ -19,6 +21,7 @@ const CustomButton = ({
       borderRadius="10px"
       px="5"
       height="50px"
+      onClick={onClick}
     >
       {icon}
       <Text color="white" fontWeight="600" fontSize="16px" lineHeight="100%">

@@ -7,7 +7,7 @@ import Dashboard from "@/components/Dashboard";
 
 export default function Home() {
   return (
-    <Flex>
+    <Flex backgroundColor="#F7F7F7">
       <Sidebar />
       <Box flex="1" ml="250px" height="100vh">
         <Navbar />

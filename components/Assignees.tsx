@@ -2,7 +2,7 @@
 
 import { Image, Flex, Circle } from "@chakra-ui/react";
 
-const Assignees = ({ items }: { items: any[] }) => {
+const Assignees = ({ items, lg }: { items: any[]; lg?: boolean }) => {
   return (
     <Flex as="div" align="center">
       <Image
@@ -10,8 +10,8 @@ const Assignees = ({ items }: { items: any[] }) => {
         alt="avatar"
         borderRadius="100%"
         border="2px solid white"
-        width="18px"
-        height="18px"
+        width={lg ? "22px" : "18px"}
+        height={lg ? "22px" : "18px"}
       />
       {items[1] ? (
         <Image
@@ -19,8 +19,8 @@ const Assignees = ({ items }: { items: any[] }) => {
           alt="avatar"
           borderRadius="100%"
           border="2px solid white"
-          width="18px"
-          height="18px"
+          width={lg ? "22px" : "18px"}
+          height={lg ? "22px" : "18px"}
           ml="-1"
         />
       ) : null}
@@ -28,8 +28,8 @@ const Assignees = ({ items }: { items: any[] }) => {
         <Circle
           backgroundColor="#F6ECFF"
           border="2px solid white"
-          width="18px"
-          height="18px"
+          width={lg ? "22px" : "18px"}
+          height={lg ? "22px" : "18px"}
           color="#464B50"
           fontWeight="500"
           fontSize="10px"

@@ -10,6 +10,7 @@ import {
   Portal,
   Text,
   Button,
+  Textarea,
 } from "@chakra-ui/react";
 import {
   Status,
@@ -19,8 +20,14 @@ import {
   Stickynote,
   TaskSquare,
   TickCircle,
+  Slash,
 } from "iconsax-reactjs";
 import { IoClose } from "react-icons/io5";
+
+import DatePicker from "./DatePicker";
+import Assignees from "./Assignees";
+
+import { TodoStatus, Priority, Todo } from "@/types";
 
 const statusMap = {
   todo: {
@@ -40,22 +47,33 @@ const statusMap = {
   },
 };
 
-const TaskModal = ({ open }: { open: boolean }) => {
-  const [status, setStatus] = useState<"todo" | "progress" | "complete">(
-    "todo"
-  );
+const TaskModal = ({
+  open,
+  setOpen,
+  todos,
+  setTodos,
+}: {
+  open: boolean;
+  setOpen: (open: boolean) => void;
+  todos: Todo[];
+  setTodos: (todos: Todo[]) => void;
+}) => {
+  const [name, setName] = useState("");
+  const [date, setDate] = useState<Date>();
+  const [priority, setPriority] = useState<Priority>();
+  const [status, setStatus] = useState<TodoStatus>("todo");
+
+  if (!open) return null;
 
   return (
     <Flex
+      zIndex={100}
       position="fixed"
       inset="0"
-      zIndex={100}
       backgroundColor="blackAlpha.600"
       align="center"
       justify="center"
       backdropFilter="blur(6px)"
-      transition="opacity 0.3s ease"
-      opacity={open ? 1 : 0}
     >
       <Box backgroundColor="white" borderRadius="20px" width="800px">
         <Flex as="div" direction="row-reverse" p="2.5" pb="15px">
@@ -64,7 +82,7 @@ const TaskModal = ({ open }: { open: boolean }) => {
             width="45px"
             backgroundColor="#F6F6FA"
             cursor="pointer"
-            onClick={() => {}}
+            onClick={() => setOpen(false)}
           >
             <IoClose size="26px" color="#252A41" />
           </Circle>
@@ -79,6 +97,8 @@ const TaskModal = ({ open }: { open: boolean }) => {
             lineHeight="100%"
             color="#1A1C1E"
             mb="10"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
           />
           <Flex as="div" align="center" mb="30px">
             <Status size="24" color="#BAC1CC" />
@@ -170,7 +190,7 @@ const TaskModal = ({ open }: { open: boolean }) => {
             >
               Dates
             </Text>
-            <Calendar size="24" color="#BAC1CC" />
+            <DatePicker date={date} setDate={setDate} />
           </Flex>
           <Flex as="div" align="center" mb="30px">
             <ProfileCircle size="24" color="#BAC1CC" />
@@ -184,7 +204,7 @@ const TaskModal = ({ open }: { open: boolean }) => {
             >
               Assignees
             </Text>
-            <ProfileCircle size="24" color="#BAC1CC" />
+            <Assignees items={[1, 2, 3]} lg />
           </Flex>
           <Flex as="div" align="center" mb="30px">
             <Flag size="24" color="#BAC1CC" />
@@ -198,9 +218,84 @@ const TaskModal = ({ open }: { open: boolean }) => {
             >
               Priority
             </Text>
-            <Flag size="24" color="#BAC1CC" />
+            <Menu.Root>
+              <Menu.Trigger asChild>
+                <Text
+                  color={priority ? "#464B50" : "#BAC1CC"}
+                  fontWeight="500"
+                  fontSize={priority ? "18px" : "16px"}
+                  lineHeight="100%"
+                  textTransform="capitalize"
+                >
+                  {priority || "Select Priority"}
+                </Text>
+              </Menu.Trigger>
+              <Portal>
+                <Menu.Positioner>
+                  <Menu.Content
+                    backgroundColor="white"
+                    border="1px solid #CDD6E9"
+                    p="2.5"
+                    fontWeight="400"
+                    fontSize="16px"
+                    lineHeight="100px"
+                  >
+                    <Menu.Item
+                      value="urgent"
+                      onSelect={() => setPriority("urgent")}
+                      p="2.5"
+                      gap="2.5"
+                      cursor="pointer"
+                    >
+                      <Flag size="24" color="#FF515D" variant="Bold" />
+                      <Text color="#464B50">Urgent</Text>
+                    </Menu.Item>
+                    <Menu.Item
+                      value="important"
+                      onSelect={() => setPriority("important")}
+                      p="2.5"
+                      gap="2.5"
+                      cursor="pointer"
+                    >
+                      <Flag size="24" color="#F6BE38" variant="Bold" />
+                      <Text color="#464B50">Important</Text>
+                    </Menu.Item>
+                    <Menu.Item
+                      value="normal"
+                      onSelect={() => setPriority("normal")}
+                      p="2.5"
+                      gap="2.5"
+                      cursor="pointer"
+                    >
+                      <Flag size="24" color="#75C5C1" variant="Bold" />
+                      <Text color="#464B50">Normal</Text>
+                    </Menu.Item>
+                    <Menu.Item
+                      value="low"
+                      onSelect={() => setPriority("low")}
+                      p="2.5"
+                      gap="2.5"
+                      cursor="pointer"
+                    >
+                      <Flag size="24" color="#BAC1CC" variant="Bold" />
+                      <Text color="#464B50">Low</Text>
+                    </Menu.Item>
+                    <Menu.Item
+                      value="none"
+                      onSelect={() => setPriority(undefined)}
+                      p="2.5"
+                      gap="2.5"
+                      cursor="pointer"
+                    >
+                      <Slash size="24" color="#7988A9" />
+                      <Text color="#464B50">Clear</Text>
+                    </Menu.Item>
+                  </Menu.Content>
+                </Menu.Positioner>
+              </Portal>
+            </Menu.Root>
           </Flex>
-          <Flex as="div" align="center" mb="30px">
+          <Flex as="div" align="center" mb="5">
             <Stickynote size="24" color="#BAC1CC" />
             <Text
               color="#464B50"
@@ -212,7 +307,53 @@ const TaskModal = ({ open }: { open: boolean }) => {
             >
               Description
             </Text>
-            <Stickynote size="24" color="#BAC1CC" />
+          </Flex>
+          <Textarea
+            borderRadius="10px"
+            border="1px solid #EEF1F9"
+            backgroundColor="#F7F7F7"
+            width="720px"
+            height="150px"
+            color="#464B50"
+            fontWeight="500"
+            fontSize="16px"
+            lineHeight="100%"
+            p="5"
+            _focusVisible={{ outline: "none" }}
+            mb="50px"
+          />
+          <Flex as="div" direction="row-reverse">
+            <Button
+              borderRadius="10px"
+              backgroundColor="#75C5C1"
+              width="250px"
+              p="4"
+              _focusVisible={{ outline: "none" }}
+              color="white"
+              fontWeight="600"
+              fontSize="16px"
+              lineHeight="100%"
+              disabled={!name || !priority || !date || !status}
+              onClick={() => {
+                setTodos([
+                  ...todos,
+                  {
+                    id: todos.length + 1,
+                    name,
+                    priority: priority as Priority,
+                    date: date as Date,
+                    status,
+                  },
+                ]);
+                setName("");
+                setDate(undefined);
+                setPriority(undefined);
+                setStatus("todo");
+                setOpen(false);
+              }}
+            >
+              Create Task
+            </Button>
           </Flex>
         </Box>
       </Box>

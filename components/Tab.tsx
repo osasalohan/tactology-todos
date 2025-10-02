@@ -10,13 +10,15 @@ const Tab = ({
   backgroundColor,
   countColor,
   selected,
+  onClick,
 }: {
   icon: ReactElement;
   text: string;
   count: number;
   backgroundColor: string;
   countColor: string;
-  selected?: boolean;
+  selected: boolean;
+  onClick: () => void;
 }) => {
   return (
     <Flex
@@ -27,6 +29,7 @@ const Tab = ({
       p="1"
       cursor="pointer"
       _hover={{ backgroundColor }}
+      onClick={onClick}
     >
       {icon}
       <Text
