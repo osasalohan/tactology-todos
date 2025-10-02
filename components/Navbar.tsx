@@ -1,7 +1,21 @@
 "use client";
 
-import { Flex, Stack, Image, Center, Circle, Text } from "@chakra-ui/react";
-import { Link1, Notification, ArrowDown2 } from "iconsax-reactjs";
+import {
+  Flex,
+  Stack,
+  Image,
+  Center,
+  Circle,
+  Text,
+  Box,
+} from "@chakra-ui/react";
+import {
+  Link1,
+  Notification,
+  ArrowDown2,
+  SearchNormal1,
+  CloseCircle,
+} from "iconsax-reactjs";
 
 import CustomInput from "./CustomInput";
 
@@ -9,7 +23,7 @@ export default function Navbar() {
   return (
     <Flex
       as="nav"
-      bg="white"
+      backgroundColor="white"
       pl="50px"
       pr="60px"
       py="22px"
@@ -17,8 +31,28 @@ export default function Navbar() {
       borderBottom="1px solid"
       borderColor="#CDD6E9"
       justify="space-between"
+      position="sticky"
+      top={0}
+      zIndex={10}
     >
-      <CustomInput />
+      <CustomInput
+        startElement={
+          <Box ml="14px">
+            <SearchNormal1 size="18" color="#6C7278" />
+          </Box>
+        }
+        endElement={
+          <Box mr="14px" cursor="pointer" onClick={() => console.log("click")}>
+            <CloseCircle size="18" color="#464B50" />
+          </Box>
+        }
+        border="1px solid #CDD6E9"
+        backgroundColor="#F7F7F7"
+        borderRadius="10px"
+        width="220px"
+        placeholder="M91"
+        color="#1A1C1E"
+      />
       <Stack direction="row" gap="2.5">
         <Image src="/nav-icon-1.svg" alt="icon" />
         <Image src="/nav-icon-2.svg" alt="icon" />

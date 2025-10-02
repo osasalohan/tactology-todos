@@ -24,10 +24,22 @@ const Sidebar = () => {
     <Flex
       as="aside"
       direction="column"
-      bg="white"
+      backgroundColor="white"
       w="250px"
       borderRight="1px solid"
       borderColor="#CDD6E9"
+      position="fixed"
+      top={0}
+      left={0}
+      height="100vh"
+      overflowY="auto"
+      css={{
+        scrollbarWidth: "none",
+        msOverflowStyle: "none",
+        "&::-webkit-scrollbar": {
+          display: "none",
+        },
+      }}
     >
       <Box pt="3" pl="10" mb="60px">
         <Image src="/logo.svg" alt="logo" />
