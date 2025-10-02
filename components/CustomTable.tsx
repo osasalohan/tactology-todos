@@ -9,8 +9,18 @@ import {
   Center,
   Circle,
   Stack,
+  Menu,
+  Portal,
 } from "@chakra-ui/react";
-import { Flag, ArrowLeft2, ArrowRight2, ArrowDown2 } from "iconsax-reactjs";
+import {
+  Flag,
+  ArrowLeft2,
+  ArrowRight2,
+  ArrowDown2,
+  TaskSquare,
+  Status,
+  TickCircle,
+} from "iconsax-reactjs";
 
 import Assignees from "./Assignees";
 
@@ -37,7 +47,29 @@ const PageNumber = ({ num }: { num: number }) => (
   </Circle>
 );
 
-const CustomTable = ({ todos, tab }: { todos: Todo[]; tab: TodoStatus }) => {
+const CustomTable = ({
+  todos,
+  setTodos,
+  tab,
+}: {
+  todos: Todo[];
+  setTodos: (todos: Todo[]) => void;
+  tab: TodoStatus;
+}) => {
+  const handleStatusChange = (id: number, status: TodoStatus) => {
+    setTodos(
+      todos.map((todo) => {
+        if (todo.id === id) {
+          return {
+            ...todo,
+            status,
+          };
+        }
+        return todo;
+      })
+    );
+  };
+
   return (
     <Box border="1px solid #CDD6E9" borderRadius="10px" overflow="hidden">
       <Table.Root borderTopRadius="10px" variant="line">
@@ -157,29 +189,101 @@ const CustomTable = ({ todos, tab }: { todos: Todo[]; tab: TodoStatus }) => {
                           {todo.priority}
                         </Text>
                       </Flex>
-                      <Center
-                        width="40px"
-                        height="30px"
-                        gap="1"
-                        backgroundColor="#F7F7F7"
-                        borderRadius="6px"
-                      >
-                        <Circle
-                          backgroundColor="#6C7278"
-                          width="4px"
-                          height="4px"
-                        />
-                        <Circle
-                          backgroundColor="#6C7278"
-                          width="4px"
-                          height="4px"
-                        />
-                        <Circle
-                          backgroundColor="#6C7278"
-                          width="4px"
-                          height="4px"
-                        />
-                      </Center>
+                      <Menu.Root>
+                        <Menu.Trigger asChild>
+                          <Center
+                            width="40px"
+                            height="30px"
+                            gap="1"
+                            backgroundColor="#F7F7F7"
+                            borderRadius="6px"
+                            cursor="pointer"
+                          >
+                            <Circle
+                              backgroundColor="#6C7278"
+                              width="4px"
+                              height="4px"
+                            />
+                            <Circle
+                              backgroundColor="#6C7278"
+                              width="4px"
+                              height="4px"
+                            />
+                            <Circle
+                              backgroundColor="#6C7278"
+                              width="4px"
+                              height="4px"
+                            />
+                          </Center>
+                        </Menu.Trigger>
+                        <Portal>
+                          <Menu.Positioner>
+                            <Menu.Content
+                              backgroundColor="white"
+                              border="1px solid #CDD6E9"
+                              p="2.5"
+                              fontWeight="400"
+                              fontSize="14px"
+                              lineHeight="100px"
+                            >
+                              {todo.status !== "todo" ? (
+                                <Menu.Item
+                                  value="todo"
+                                  onSelect={() =>
+                                    handleStatusChange(todo.id, "todo")
+                                  }
+                                  p="2.5"
+                                  gap="3.5"
+                                  cursor="pointer"
+                                >
+                                  <TaskSquare
+                                    size="24"
+                                    color="#CFB7E8"
+                                    variant="Bold"
+                                  />
+                                  <Text color="#464B50">To Do</Text>
+                                </Menu.Item>
+                              ) : null}
+                              {todo.status !== "progress" ? (
+                                <Menu.Item
+                                  value="progress"
+                                  onSelect={() =>
+                                    handleStatusChange(todo.id, "progress")
+                                  }
+                                  p="2.5"
+                                  gap="3.5"
+                                  cursor="pointer"
+                                >
+                                  <Status
+                                    size="24"
+                                    color="#F6BE38"
+                                    variant="Bold"
+                                  />
+                                  <Text color="#464B50">In Progress</Text>
+                                </Menu.Item>
+                              ) : null}
+                              {todo.status !== "complete" ? (
+                                <Menu.Item
+                                  value="complete"
+                                  onSelect={() =>
+                                    handleStatusChange(todo.id, "complete")
+                                  }
+                                  p="2.5"
+                                  gap="3.5"
+                                  cursor="pointer"
+                                >
+                                  <TickCircle
+                                    size="24"
+                                    color="#75C5C1"
+                                    variant="Bold"
+                                  />
+                                  <Text color="#464B50">Completed</Text>
+                                </Menu.Item>
+                              ) : null}
+                            </Menu.Content>
+                          </Menu.Positioner>
+                        </Portal>
+                      </Menu.Root>
                     </Flex>
                   </Table.Cell>
                 </Table.Row>

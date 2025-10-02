@@ -284,7 +284,7 @@ const Dashboard = () => {
               onClick={() => setSelectedTab("complete")}
             />
           </Flex>
-          <CustomTable todos={todos} tab={selectedTab} />
+          <CustomTable todos={todos} setTodos={setTodos} tab={selectedTab} />
         </Stack>
       </Box>
       <TaskModal

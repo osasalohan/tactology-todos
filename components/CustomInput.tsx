@@ -1,8 +1,7 @@
 "use client";
 
 import { ReactElement } from "react";
-import { InputGroup, Input, Box } from "@chakra-ui/react";
-import { SearchNormal1, CloseCircle } from "iconsax-reactjs";
+import { InputGroup, Input } from "@chakra-ui/react";
 
 const CustomInput = ({
   placeholder,
@@ -12,7 +11,7 @@ const CustomInput = ({
   backgroundColor,
   borderRadius,
   width,
-  color
+  color,
 }: {
   placeholder: string;
   startElement: ReactElement;

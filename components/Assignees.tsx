@@ -2,7 +2,7 @@
 
 import { Image, Flex, Circle } from "@chakra-ui/react";
 
-const Assignees = ({ items, lg }: { items: any[]; lg?: boolean }) => {
+const Assignees = ({ items, lg }: { items: number[]; lg?: boolean }) => {
   return (
     <Flex as="div" align="center">
       <Image
